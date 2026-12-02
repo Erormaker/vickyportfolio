@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* 0. Design System Core Variables (Global Root) */
+:root {
+  --paper: #efefef;
+  --card: #ffffff;
+  --ink: #0d0d0d;
+  --ink-2: #3a3a3a;
+  --mute: #77756f;
+  --faint: #a9a6a0;
+  --line: rgba(13, 13, 13, 0.1);
+  --soft: #e4e4e4;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(18px, 4vw, 64px);
+}
+
+/* 1. Base Document Resets */
+html {
+  background-color: #efefef;
+  background-color: var(--paper);
+  color: #0d0d0d;
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #efefef;
+  background-color: var(--paper);
+  color: #0d0d0d;
+  color: var(--ink);
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: #0d0d0d;
+  color: #f4f2ee;
+}
+
+@layer base {
+  a, button {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* 2. Layout & Typography Components */
+.section-container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(18px, 4vw, 64px);
+  padding-right: clamp(18px, 4vw, 64px);
+}
+
+.section-padding {
+  padding-top: clamp(48px, 7vh, 88px);
+  padding-bottom: clamp(48px, 7vh, 88px);
+}
+
+.heading-xl {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.heading-serif-accent {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mute);
+  letter-spacing: normal;
+}
+
+.section-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-base {
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.card-base:hover {
+  box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.16), 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+}
+
+.btn-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.625rem;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.btn-pill-primary:hover {
+  background: var(--ink-2);
+  transform: translateY(-2px);
+}
+
+.btn-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.625rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.btn-pill-secondary:hover {
+  background: rgba(13, 13, 13, 0.04);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  transform: translateY(-2px);
+}
+
+/* 3. Reveal on Scroll Animation Classes */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 50ms);
+}
+
+.rv.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rv-mask {
+  overflow: hidden;
+}
+
+.rv-mask > * {
+  transform: translateY(100%);
+  transition: transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.rv-mask.is-in > * {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
