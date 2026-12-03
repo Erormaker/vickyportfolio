@@ -40,9 +40,11 @@ export function Hero() {
 
     const removeUnlockListeners = () => {
       window.removeEventListener('pointerdown', unlockSound, true);
+      window.removeEventListener('pointerup', unlockSound, true);
       window.removeEventListener('click', unlockSound, true);
       window.removeEventListener('keydown', unlockSound, true);
       window.removeEventListener('touchstart', unlockSound, true);
+      window.removeEventListener('touchend', unlockSound, true);
     };
 
     const unlockSound = () => {
@@ -62,9 +64,11 @@ export function Hero() {
         video.muted = true;
         video.play().catch(() => {});
         window.addEventListener('pointerdown', unlockSound, { capture: true });
+        window.addEventListener('pointerup', unlockSound, { capture: true });
         window.addEventListener('click', unlockSound, { capture: true });
         window.addEventListener('keydown', unlockSound, { capture: true });
         window.addEventListener('touchstart', unlockSound, { capture: true });
+        window.addEventListener('touchend', unlockSound, { capture: true });
       });
     }
 
@@ -107,7 +111,7 @@ export function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative h-[100svh] min-h-[640px] flex flex-col justify-end pt-14 pb-6 md:pb-8 overflow-hidden select-none"
+      className="relative h-[100svh] min-h-[640px] flex flex-col justify-end pt-20 md:pt-14 pb-6 md:pb-8 overflow-hidden select-none"
     >
       <style>{`
         @keyframes heroNameDraw {
@@ -131,7 +135,7 @@ export function Hero() {
       {/* Giant Soft-Filled First Name (higher up behind shoulders, drawn left-to-right) */}
       <div
         aria-hidden="true"
-        className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0"
+        className="absolute top-[36%] md:top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0"
       >
         <span
           className="hero-name-draw inline-block text-[22vw] font-black tracking-tighter leading-none text-[#0d0d0d]"
@@ -146,7 +150,7 @@ export function Hero() {
       {/* Center Video Display (original background matched to #efefef, invisible edge feather) */}
       <div className="relative mx-auto flex items-end justify-center flex-1 min-h-0 w-full max-w-[1040px] px-4 md:mb-[-115px]">
         <div
-          className="relative h-[72svh] md:h-[88svh] w-auto max-w-full flex items-end justify-center overflow-hidden"
+          className="relative h-[48svh] sm:h-[54svh] md:h-[88svh] w-auto max-w-full flex items-end justify-center overflow-hidden"
           style={{
             aspectRatio: '576 / 1024',
             maskImage:
